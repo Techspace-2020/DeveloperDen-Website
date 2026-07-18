@@ -56,7 +56,7 @@ function App() {
   const [activeGalleryTab, setActiveGalleryTab] = useState('Enterprise');
   const [currentSection, setCurrentSection] = useState('home');
 
-  // Contact Form States - Phone Number payload key included
+  // Unified State Engine reflecting full layout model schema
   const [formData, setFormData] = useState({ fullName: '', email: '', phone: '', service: '', message: '' });
   const [formStatus, setFormStatus] = useState({ loading: false, success: null, error: null });
 
@@ -72,7 +72,8 @@ function App() {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 160 && rect.bottom >= 160) {
+          // Calibrated bounding offsets targeting screen threshold centers
+          if (rect.top <= 200 && rect.bottom >= 200) {
             foundSection = section;
             break;
           }
@@ -94,20 +95,30 @@ function App() {
     e.preventDefault();
     setFormStatus({ loading: true, success: null, error: null });
 
-    const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycby0XqLu8hWD_2EUiQ2MPHdpO8JbhjHhbHdZcgLP14ZCDoKbapUDWyNoZM6jWBpGg1dZlA/exec';
+    // Active target production deployment endpoint macro URL
+    const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbyrGow92Jn_-OuRozYl2jAMDTbnv4OKXZb-1xizcOVGrSoUx50yx0r_OOSFmwHN1dnc1A/exec';
 
     try {
+      // Secure encapsulated payload transmission block
       await fetch(googleAppsScriptUrl, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        mode: 'no-cors', 
+        headers: { 
+          'Content-Type': 'application/json' 
+        },
+        body: JSON.stringify({
+          fullName: formData.fullName || '',
+          email: formData.email || '',
+          phone: formData.phone || '',
+          service: formData.service || '',
+          message: formData.message || ''
+        })
       });
 
       setFormStatus({ loading: false, success: true, error: null });
       setFormData({ fullName: '', email: '', phone: '', service: '', message: '' });
     } catch (err) {
-      setFormStatus({ loading: false, success: false, error: 'Failed to submit project details. Please try again.' });
+      setFormStatus({ loading: false, success: false, error: 'Failed to submit details. Please try again.' });
     }
   };
 
@@ -186,12 +197,12 @@ function App() {
         </div>
         
         <div className={`hidden md:flex gap-8 items-center font-bold transition-colors ${isScrolled ? 'text-slate-600' : 'text-white'}`}>
-          <a href="#" className={`hover:text-blue-400 ${currentSection === 'home' ? 'text-blue-500' : ''}`}>Home</a>
-          <a href="#about" className={`hover:text-blue-400 ${currentSection === 'about' ? 'text-blue-500' : ''}`}>About Us</a>
-          <a href="#gallery" className={`hover:text-blue-400 ${currentSection === 'gallery' ? 'text-blue-500' : ''}`}>Gallery</a>
-          <a href="#services" className={`hover:text-blue-400 ${currentSection === 'services' ? 'text-blue-500' : ''}`}>Services</a>
-          <a href="#projects" className={`hover:text-blue-400 ${currentSection === 'projects' ? 'text-blue-500' : ''}`}>Projects</a>
-          <a href="#contact" className={`ml-4 px-6 py-2 rounded-lg font-bold transition-all shadow-md ${isScrolled ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white text-blue-900 hover:bg-slate-100'}`}>Contact Us</a>
+          <a href="#" className={`hover:text-blue-400 transition-colors ${currentSection === 'home' ? 'text-blue-500 font-extrabold' : ''}`}>Home</a>
+          <a href="#about" className={`hover:text-blue-400 transition-colors ${currentSection === 'about' ? 'text-blue-500 font-extrabold' : ''}`}>About Us</a>
+          <a href="#gallery" className={`hover:text-blue-400 transition-colors ${currentSection === 'gallery' ? 'text-blue-500 font-extrabold' : ''}`}>Gallery</a>
+          <a href="#services" className={`hover:text-blue-400 transition-colors ${currentSection === 'services' ? 'text-blue-500 font-extrabold' : ''}`}>Services</a>
+          <a href="#projects" className={`hover:text-blue-400 transition-colors ${currentSection === 'projects' ? 'text-blue-500 font-extrabold' : ''}`}>Projects</a>
+          <a href="#contact" className={`ml-4 px-6 py-2 rounded-lg font-bold transition-all shadow-md ${isScrolled || currentSection === 'contact' ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white text-blue-900 hover:bg-slate-100'}`}>Contact Us</a>
         </div>
 
         <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={`md:hidden p-2 transition-colors ${isScrolled || isMenuOpen ? 'text-blue-900' : 'text-white'}`}>
@@ -277,7 +288,7 @@ function App() {
             <div className="max-w-6xl mx-auto flex flex-col gap-10">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
                 <TeamCard name="Thejas L" role="Cybersecurity Engineer" img="/member1.png" />
-                <TeamCard name="Rakesh C P" role="Backend/Integration Engineer" img="/member2.png" />
+                <TeamCard name="Rakesh C C P" role="Backend/Integration Engineer" img="/member2.png" />
                 <TeamCard name="Yogesh H R" role="Automation Engineer" img="/member3.png" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:max-w-[66%] mx-auto w-full">
@@ -419,7 +430,7 @@ function App() {
         </div>
       </section>
 
-      {/* 6. CONTACT SECTION - UPDATED TO PREMIUM TWO-COLUMN LAYOUT */}
+      {/* 6. CONTACT SECTION - STABILIZED TWO-COLUMN ALIGNMENT */}
       <section id="contact" className="py-24 px-6 lg:px-20 bg-slate-50">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           
@@ -556,7 +567,7 @@ function App() {
               {/* Response Feedback Indicators */}
               {formStatus.success && (
                 <div className="text-emerald-400 font-bold text-xs bg-emerald-950/40 p-3 rounded-lg border border-emerald-900/50">
-                  ✓ Project details submitted successfully to Google Sheets!
+                  ✓ Project details submitted successfully!
                 </div>
               )}
               {formStatus.error && (
@@ -605,7 +616,7 @@ function App() {
             {/* Outline SVGs */}
             <div className="flex items-center gap-3 pt-2">
               <a 
-                href="https://facebook.com" 
+                href="https://www.facebook.com/share/1BQCdJUvYe/?mibextid=wwXIfr" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="w-11 h-11 rounded-2xl bg-[#1a1e26] border border-white/5 flex items-center justify-center text-white/80 hover:text-white hover:bg-blue-600 hover:border-blue-500 hover:-translate-y-1 transition-all duration-300 shadow-md"
@@ -617,7 +628,7 @@ function App() {
               </a>
               
               <a 
-                href="https://instagram.com" 
+                href="https://www.instagram.com/developersden.co?igsh=ZjJmNWFkaXNnYncy&utm_source=qr" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="w-11 h-11 rounded-2xl bg-[#1a1e26] border border-white/5 flex items-center justify-center text-white/80 hover:text-white hover:bg-pink-600 hover:border-pink-500 hover:-translate-y-1 transition-all duration-300 shadow-md"
@@ -631,7 +642,7 @@ function App() {
               </a>
 
               <a 
-                href="https://youtube.com" 
+                href="https://youtube.com/@developersden?si=yGMIuFKV2DAJccLy" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="w-11 h-11 rounded-2xl bg-[#1a1e26] border border-white/5 flex items-center justify-center text-white/80 hover:text-white hover:bg-red-600 hover:border-red-500 hover:-translate-y-1 transition-all duration-300 shadow-md"
